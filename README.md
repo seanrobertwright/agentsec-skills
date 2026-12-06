@@ -1,3 +1,5 @@
+![Banner: robots scanning code, a dependency graph and a radar for security risks](docs/banner.svg)
+
 # agentsec-skills
 
 Claude Code skills for [agentsec](https://github.com/Zard-Lab/ai-agent-security), the stack-aware

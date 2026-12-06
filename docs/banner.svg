@@ -1,0 +1,301 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-labelledby="t d">
+  <title id="t">agentsec-skills</title>
+  <desc id="d">Robots scanning source code, a dependency graph and an agent pipeline for security risks, with a radar and severity readout.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05080f"/>
+      <stop offset="0.55" stop-color="#0a1424"/>
+      <stop offset="1" stop-color="#0e1a2e"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1b2a44" stroke-width="0.6"/>
+    </pattern>
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.75">
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.65"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#36f1ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#36f1ff" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="beamDown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b48cff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#b48cff" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#36f1ff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#36f1ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#36f1ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4a66"/>
+      <stop offset="1" stop-color="#1a2438"/>
+    </linearGradient>
+    <linearGradient id="metalLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5a6d8f"/>
+      <stop offset="1" stop-color="#263350"/>
+    </linearGradient>
+    <radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e8fdff"/>
+      <stop offset="0.35" stop-color="#36f1ff"/>
+      <stop offset="1" stop-color="#36f1ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="redGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff3b5c" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ff3b5c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3dff9a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3dff9a" stop-opacity="0.5"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <clipPath id="codeClip"><rect x="40" y="96" width="430" height="282" rx="2"/></clipPath>
+    <clipPath id="radarClip"><circle cx="1150" cy="138" r="74"/></clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace; }
+    .sans { font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+    .scanline { animation: scan 4.5s linear infinite; }
+    .pulse { animation: pulse 1.6s ease-in-out infinite; }
+    .pulseSlow { animation: pulse 3s ease-in-out infinite; }
+    .blink { animation: blink 1.1s steps(1) infinite; }
+    .sweep { transform-origin: 1150px 138px; animation: spin 4s linear infinite; }
+    .beam { animation: beam 2.4s ease-in-out infinite; }
+    .hover { animation: hover 3.2s ease-in-out infinite; }
+    .dash { stroke-dasharray: 6 8; animation: dash 1.2s linear infinite; }
+    @keyframes scan { from { transform: translateY(0); } to { transform: translateY(282px); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes beam { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.55; } }
+    @keyframes hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes dash { to { stroke-dashoffset: -28; } }
+    @media (prefers-reduced-motion: reduce) {
+      .scanline, .pulse, .pulseSlow, .blink, .sweep, .beam, .hover, .dash { animation: none; }
+    }
+  </style>
+
+  <!-- backdrop -->
+  <rect width="1280" height="440" fill="url(#bg)"/>
+  <rect width="1280" height="440" fill="url(#grid)"/>
+
+  <!-- circuit traces -->
+  <g fill="none" stroke="#1f3a5c" stroke-width="1.4">
+    <path d="M0 410H120l18-18h160l14 14h220"/>
+    <path d="M520 24h140l16 16h120l12-12h190"/>
+    <path d="M1280 400h-90l-20-20H990l-12 12H760"/>
+    <path d="M700 430v-30l20-20h70"/>
+  </g>
+  <g fill="#2b5687">
+    <circle cx="298" cy="392" r="3"/><circle cx="532" cy="406" r="3"/>
+    <circle cx="676" cy="40" r="3"/><circle cx="998" cy="28" r="3"/>
+    <circle cx="978" cy="392" r="3"/><circle cx="790" cy="380" r="3"/>
+  </g>
+
+  <!-- title -->
+  <g class="sans">
+    <text x="40" y="52" font-size="30" font-weight="800" fill="#e9f3ff" letter-spacing="0.5">agentsec<tspan fill="#36f1ff">-skills</tspan></text>
+    <text x="304" y="51" font-size="13" fill="#7f93b5" class="mono" letter-spacing="1.5">// AUTONOMOUS SECURITY AUDIT AGENTS</text>
+  </g>
+
+  <!-- ============ code panel ============ -->
+  <g>
+    <rect x="40" y="70" width="430" height="308" rx="8" fill="#0b1220" stroke="#22324f"/>
+    <rect x="40" y="70" width="430" height="26" rx="8" fill="#131d31"/>
+    <rect x="40" y="88" width="430" height="8" fill="#131d31"/>
+    <circle cx="58" cy="83" r="4.5" fill="#ff5f57"/><circle cx="74" cy="83" r="4.5" fill="#febc2e"/><circle cx="90" cy="83" r="4.5" fill="#28c840"/>
+    <text x="110" y="87" class="mono" font-size="11" fill="#8aa0c4">app/agent/tools.py</text>
+    <text x="456" y="87" class="mono" font-size="10" fill="#4f6a92" text-anchor="end">python · fastapi · llm</text>
+
+    <g clip-path="url(#codeClip)">
+      <!-- flagged line highlights -->
+      <rect x="40" y="203" width="430" height="17" fill="#ff3b5c" fill-opacity="0.18" class="pulse"/>
+      <rect x="40" y="203" width="3" height="17" fill="#ff3b5c"/>
+      <rect x="40" y="271" width="430" height="17" fill="#ffb020" fill-opacity="0.14" class="pulseSlow"/>
+      <rect x="40" y="271" width="3" height="17" fill="#ffb020"/>
+
+      <g class="mono" font-size="11" fill="#3e5272" text-anchor="end">
+        <text x="66" y="113">1</text><text x="66" y="130">2</text><text x="66" y="147">3</text>
+        <text x="66" y="164">4</text><text x="66" y="181">5</text><text x="66" y="198">6</text>
+        <text x="66" y="215">7</text><text x="66" y="232">8</text><text x="66" y="249">9</text>
+        <text x="66" y="266">10</text><text x="66" y="283">11</text><text x="66" y="300">12</text>
+        <text x="66" y="317">13</text><text x="66" y="334">14</text><text x="66" y="351">15</text>
+        <text x="66" y="368">16</text>
+      </g>
+      <g class="mono" font-size="11">
+        <text x="78" y="113"><tspan fill="#c678dd">from</tspan><tspan fill="#d6e2f5"> fastapi </tspan><tspan fill="#c678dd">import</tspan><tspan fill="#d6e2f5"> APIRouter, Depends</tspan></text>
+        <text x="78" y="130"><tspan fill="#c678dd">import</tspan><tspan fill="#d6e2f5"> subprocess, llm</tspan></text>
+        <text x="78" y="147" fill="#56657f">#</text>
+        <text x="78" y="164"><tspan fill="#e5c07b">@router</tspan><tspan fill="#d6e2f5">.post(</tspan><tspan fill="#98c379">"/agent/run"</tspan><tspan fill="#d6e2f5">)</tspan></text>
+        <text x="78" y="181"><tspan fill="#c678dd">async def</tspan><tspan fill="#61afef"> run</tspan><tspan fill="#d6e2f5">(task: </tspan><tspan fill="#e5c07b">str</tspan><tspan fill="#d6e2f5">):</tspan></text>
+        <text x="104" y="198"><tspan fill="#d6e2f5">plan = </tspan><tspan fill="#c678dd">await</tspan><tspan fill="#d6e2f5"> llm.complete(task)</tspan></text>
+        <text x="104" y="215"><tspan fill="#d6e2f5">subprocess.run(plan, </tspan><tspan fill="#d19a66">shell=True</tspan><tspan fill="#d6e2f5">)</tspan></text>
+        <text x="104" y="232"><tspan fill="#c678dd">return</tspan><tspan fill="#d6e2f5"> {</tspan><tspan fill="#98c379">"ok"</tspan><tspan fill="#d6e2f5">: </tspan><tspan fill="#d19a66">True</tspan><tspan fill="#d6e2f5">}</tspan></text>
+        <text x="78" y="249" fill="#56657f">#</text>
+        <text x="78" y="266"><tspan fill="#d6e2f5">app.add_middleware(CORSMiddleware,</tspan></text>
+        <text x="104" y="283"><tspan fill="#d6e2f5">allow_origins=[</tspan><tspan fill="#98c379">"*"</tspan><tspan fill="#d6e2f5">], allow_credentials=</tspan><tspan fill="#d19a66">True</tspan><tspan fill="#d6e2f5">)</tspan></text>
+        <text x="78" y="300" fill="#56657f">#</text>
+        <text x="78" y="317"><tspan fill="#e5c07b">@router</tspan><tspan fill="#d6e2f5">.get(</tspan><tspan fill="#98c379">"/docs/{doc_id}"</tspan><tspan fill="#d6e2f5">)</tspan></text>
+        <text x="78" y="334"><tspan fill="#c678dd">def</tspan><tspan fill="#61afef"> read</tspan><tspan fill="#d6e2f5">(doc_id: </tspan><tspan fill="#e5c07b">int</tspan><tspan fill="#d6e2f5">, u=Depends(user)):</tspan></text>
+        <text x="104" y="351"><tspan fill="#c678dd">return</tspan><tspan fill="#d6e2f5"> db.get(Doc, doc_id)</tspan></text>
+        <text x="104" y="368"><tspan fill="#d6e2f5"></tspan><tspan fill="#36f1ff" class="blink">▌</tspan></text>
+      </g>
+      <rect x="40" y="86" width="430" height="24" fill="url(#scan)" class="scanline"/>
+    </g>
+
+    <!-- finding callouts -->
+    <g class="mono" font-size="9.5" font-weight="700">
+      <rect x="352" y="222" width="112" height="16" rx="3" fill="#ff3b5c"/>
+      <text x="408" y="233.5" fill="#fff" text-anchor="middle">C-01 · RCE · LLM05</text>
+      <rect x="352" y="290" width="112" height="16" rx="3" fill="#ffb020"/>
+      <text x="408" y="301.5" fill="#1a1200" text-anchor="middle">H-01 · CORS · A05</text>
+      <rect x="352" y="358" width="112" height="16" rx="3" fill="#0b1220" stroke="#ffb020" class="pulseSlow"/>
+      <text x="408" y="369.5" fill="#ffb020" text-anchor="middle">H-02 · IDOR · A01</text>
+    </g>
+  </g>
+
+  <!-- ============ main scanner robot ============ -->
+  <!-- eye beam onto the code -->
+  <polygon points="612,158 470,186 470,236" fill="url(#beam)" class="beam"/>
+  <line x1="612" y1="158" x2="470" y2="211" stroke="#36f1ff" stroke-width="1" opacity="0.6" class="dash"/>
+
+  <g>
+    <!-- antenna -->
+    <line x1="640" y1="112" x2="640" y2="86" stroke="#5a6d8f" stroke-width="3"/>
+    <circle cx="640" cy="82" r="5" fill="#ff3b5c" filter="url(#glow)" class="blink"/>
+    <!-- head -->
+    <rect x="590" y="112" width="104" height="82" rx="18" fill="url(#metalLight)" stroke="#7d93ba" stroke-width="1.2"/>
+    <rect x="598" y="134" width="88" height="34" rx="12" fill="#04101c" stroke="#1f3a5c"/>
+    <rect x="604" y="146" width="76" height="10" rx="5" fill="#36f1ff" opacity="0.25"/>
+    <circle cx="616" cy="151" r="7" fill="url(#core)" filter="url(#glow)"/>
+    <circle cx="616" cy="151" r="3" fill="#ffffff"/>
+    <g class="mono" font-size="7" fill="#36f1ff" opacity="0.85">
+      <text x="630" y="153">TAINT▸SINK</text>
+    </g>
+    <rect x="600" y="178" width="22" height="5" rx="2" fill="#20304c"/>
+    <rect x="626" y="178" width="22" height="5" rx="2" fill="#20304c"/>
+    <rect x="652" y="178" width="22" height="5" rx="2" fill="#20304c"/>
+    <circle cx="694" cy="153" r="6" fill="#2b3a57" stroke="#7d93ba"/>
+    <circle cx="590" cy="153" r="6" fill="#2b3a57" stroke="#7d93ba"/>
+    <!-- neck -->
+    <rect x="628" y="194" width="28" height="14" fill="#1e2a40" stroke="#3a4a66"/>
+    <!-- torso -->
+    <rect x="596" y="208" width="92" height="104" rx="14" fill="url(#metal)" stroke="#5a6d8f" stroke-width="1.2"/>
+    <circle cx="642" cy="244" r="20" fill="#06111f" stroke="#2b5687"/>
+    <circle cx="642" cy="244" r="15" fill="url(#core)" class="pulse"/>
+    <circle cx="642" cy="244" r="20" fill="none" stroke="#36f1ff" stroke-width="1" stroke-dasharray="3 4" opacity="0.7"/>
+    <g fill="#3dff9a"><circle cx="612" cy="284" r="2.5"/><circle cx="622" cy="284" r="2.5" class="blink"/></g>
+    <circle cx="632" cy="284" r="2.5" fill="#ffb020"/>
+    <rect x="644" y="280" width="34" height="8" rx="2" fill="#0b1626" stroke="#2b5687"/>
+    <rect x="646" y="282" width="22" height="4" rx="1" fill="#36f1ff" opacity="0.8"/>
+    <!-- left arm with probe -->
+    <path d="M598 226 L566 250 L540 252" fill="none" stroke="#5a6d8f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="566" cy="250" r="7" fill="#2b3a57" stroke="#7d93ba"/>
+    <circle cx="506" cy="252" r="26" fill="#36f1ff" fill-opacity="0.08" stroke="#9fb4d6" stroke-width="5"/>
+    <circle cx="506" cy="252" r="26" fill="none" stroke="#36f1ff" stroke-width="1.2" filter="url(#glow)"/>
+    <line x1="532" y1="252" x2="540" y2="252" stroke="#9fb4d6" stroke-width="6"/>
+    <!-- right arm -->
+    <path d="M686 226 L716 258 L716 290" fill="none" stroke="#5a6d8f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="716" cy="258" r="7" fill="#2b3a57" stroke="#7d93ba"/>
+    <path d="M708 292 h16 M710 300 h12" stroke="#9fb4d6" stroke-width="4" stroke-linecap="round"/>
+    <!-- base / treads -->
+    <rect x="618" y="312" width="48" height="12" fill="#1e2a40" stroke="#3a4a66"/>
+    <rect x="586" y="324" width="112" height="34" rx="17" fill="#141e31" stroke="#5a6d8f" stroke-width="1.2"/>
+    <g fill="#2b3a57" stroke="#7d93ba">
+      <circle cx="604" cy="341" r="10"/><circle cx="632" cy="341" r="10"/><circle cx="660" cy="341" r="10"/><circle cx="688" cy="341" r="9"/>
+    </g>
+    <g fill="#7d93ba"><circle cx="604" cy="341" r="3"/><circle cx="632" cy="341" r="3"/><circle cx="660" cy="341" r="3"/><circle cx="688" cy="341" r="3"/></g>
+    <text x="642" y="380" class="mono" font-size="10" fill="#4f6a92" text-anchor="middle" letter-spacing="1">UNIT-01 · STATIC GUARDS</text>
+  </g>
+
+  <!-- ============ dependency graph + drone ============ -->
+  <g>
+    <g stroke="#2b5687" stroke-width="1.3" fill="none">
+      <path d="M810 300 L870 250 L930 300 L990 260"/>
+      <path d="M870 250 L860 190 L930 170"/>
+      <path d="M930 300 L900 350 M930 300 L980 340"/>
+      <path d="M810 300 L790 350"/>
+      <path d="M860 190 L800 210"/>
+    </g>
+    <path d="M930 170 L990 260" stroke="#ff3b5c" stroke-width="1.6" class="dash" fill="none"/>
+    <g class="mono" font-size="9" fill="#9fb4d6" text-anchor="middle">
+      <circle cx="810" cy="300" r="9" fill="#0f1d33" stroke="#4f8fd6"/><text x="810" y="322">fastapi</text>
+      <circle cx="870" cy="250" r="10" fill="#0f1d33" stroke="#4f8fd6"/><text x="870" y="273">app</text>
+      <circle cx="930" cy="300" r="9" fill="#0f1d33" stroke="#4f8fd6"/><text x="930" y="322">openai</text>
+      <circle cx="860" cy="190" r="8" fill="#0f1d33" stroke="#4f8fd6"/><text x="842" y="181">pydantic</text>
+      <circle cx="800" cy="210" r="7" fill="#0f1d33" stroke="#4f8fd6"/>
+      <circle cx="900" cy="350" r="7" fill="#0f1d33" stroke="#4f8fd6"/><text x="900" y="368">httpx</text>
+      <circle cx="980" cy="340" r="7" fill="#0f1d33" stroke="#4f8fd6"/>
+      <circle cx="790" cy="350" r="7" fill="#0f1d33" stroke="#4f8fd6"/><text x="790" y="368">starlette</text>
+      <circle cx="990" cy="260" r="9" fill="#0f1d33" stroke="#3dff9a"/><text x="1006" y="282">vector-db</text>
+    </g>
+    <!-- flagged package -->
+    <circle cx="930" cy="170" r="22" fill="url(#redGlow)" class="pulse"/>
+    <circle cx="930" cy="170" r="10" fill="#2a0a12" stroke="#ff3b5c" stroke-width="2"/>
+    <text x="930" y="174" class="mono" font-size="11" font-weight="700" fill="#ff3b5c" text-anchor="middle">!</text>
+    <g class="mono" font-size="9" font-weight="700">
+      <rect x="950" y="150" width="118" height="30" rx="3" fill="#160910" stroke="#ff3b5c"/>
+      <text x="958" y="162" fill="#ff8095">mcp-server@latest</text>
+      <text x="958" y="174" fill="#ff3b5c">UNPINNED · LLM03</text>
+    </g>
+
+    <!-- drone -->
+    <g class="hover">
+      <polygon points="930,124 902,168 958,168" fill="url(#beamDown)" class="beam"/>
+      <line x1="882" y1="96" x2="978" y2="96" stroke="#5a6d8f" stroke-width="3"/>
+      <ellipse cx="882" cy="92" rx="20" ry="3" fill="#b48cff" opacity="0.45" class="pulse"/>
+      <ellipse cx="978" cy="92" rx="20" ry="3" fill="#b48cff" opacity="0.45" class="pulse"/>
+      <line x1="882" y1="92" x2="882" y2="100" stroke="#7d93ba" stroke-width="3"/>
+      <line x1="978" y1="92" x2="978" y2="100" stroke="#7d93ba" stroke-width="3"/>
+      <rect x="904" y="100" width="52" height="24" rx="10" fill="url(#metalLight)" stroke="#9f8be6"/>
+      <circle cx="930" cy="112" r="6" fill="#0a0716" stroke="#b48cff"/>
+      <circle cx="930" cy="112" r="3" fill="#e6dbff" filter="url(#glow)"/>
+      <text x="930" y="85" class="mono" font-size="9" fill="#9f8be6" text-anchor="middle" letter-spacing="1">UNIT-02 · SUPPLY CHAIN</text>
+    </g>
+  </g>
+
+  <!-- ============ HUD: radar + readout ============ -->
+  <g>
+    <rect x="1066" y="56" width="174" height="322" rx="8" fill="#08111f" fill-opacity="0.85" stroke="#22324f"/>
+    <!-- radar -->
+    <circle cx="1150" cy="138" r="74" fill="#04140e" stroke="#1d5a3c"/>
+    <g fill="none" stroke="#1d5a3c" stroke-width="1">
+      <circle cx="1150" cy="138" r="52"/><circle cx="1150" cy="138" r="28"/>
+      <line x1="1076" y1="138" x2="1224" y2="138"/><line x1="1150" y1="64" x2="1150" y2="212"/>
+    </g>
+    <g clip-path="url(#radarClip)">
+      <path d="M1150 138 L1224 138 A74 74 0 0 0 1202 86 Z" fill="url(#sweep)" class="sweep"/>
+    </g>
+    <circle cx="1182" cy="110" r="4" fill="#ff3b5c" filter="url(#glow)" class="pulse"/>
+    <circle cx="1124" cy="170" r="3.5" fill="#ffb020" filter="url(#glow)" class="pulseSlow"/>
+    <circle cx="1108" cy="112" r="3" fill="#ffb020" filter="url(#glow)"/>
+    <circle cx="1170" cy="180" r="2.5" fill="#3dff9a"/>
+
+    <!-- severity readout -->
+    <g class="mono" font-size="9.5" fill="#8aa0c4">
+      <text x="1080" y="236" fill="#d6e2f5" font-weight="700" letter-spacing="1">SEVERITY</text>
+      <text x="1080" y="256">CRIT</text><rect x="1114" y="249" width="112" height="8" rx="2" fill="#131d31"/><rect x="1114" y="249" width="30" height="8" rx="2" fill="#ff3b5c"/>
+      <text x="1080" y="274">HIGH</text><rect x="1114" y="267" width="112" height="8" rx="2" fill="#131d31"/><rect x="1114" y="267" width="74" height="8" rx="2" fill="#ff7a29"/>
+      <text x="1080" y="292">MED</text><rect x="1114" y="285" width="112" height="8" rx="2" fill="#131d31"/><rect x="1114" y="285" width="92" height="8" rx="2" fill="#ffb020"/>
+      <text x="1080" y="310">LOW</text><rect x="1114" y="303" width="112" height="8" rx="2" fill="#131d31"/><rect x="1114" y="303" width="40" height="8" rx="2" fill="#4f8fd6"/>
+      <text x="1080" y="336" fill="#d6e2f5" font-weight="700" letter-spacing="1">TRIFECTA</text>
+      <circle cx="1170" cy="333" r="5" fill="#ff3b5c"/><circle cx="1186" cy="333" r="5" fill="#ff3b5c"/><circle cx="1202" cy="333" r="5" fill="none" stroke="#3dff9a" stroke-width="1.5"/>
+      <text x="1080" y="358">GATE ≥ HIGH</text><text x="1226" y="358" fill="#ff3b5c" font-weight="700" text-anchor="end">FAIL</text>
+    </g>
+  </g>
+
+  <!-- footer tags -->
+  <g class="mono" font-size="11" letter-spacing="1.2">
+    <text x="40" y="414" fill="#5f7aa3">OWASP TOP 10 · OWASP LLM TOP 10 · CWE · SARIF</text>
+    <text x="1240" y="414" fill="#5f7aa3" text-anchor="end">REPORT ▸ <tspan fill="#36f1ff">.security/YYYYMMDD-HHMM-Security Audit.md</tspan></text>
+  </g>
+
+  <rect width="1280" height="440" fill="url(#vignette)" pointer-events="none"/>
+</svg>
