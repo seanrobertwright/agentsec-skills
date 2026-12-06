@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Install agentsec (for the integration test)
+        run: pipx install ai-agent-security==0.24.0
+      - name: Unit and integration tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Markdown lint
+        run: npx --yes markdownlint-cli2@0.24.2 "skills/**/*.md" README.md
+      - name: Reject U+FFFD replacement characters
+        run: |
+          if grep -rIl $'\xef\xbf\xbd' --exclude-dir=.git .; then
+            echo "U+FFFD found in the files above"; exit 1
+          fi

@@ -1,0 +1,31 @@
+{
+  "agentsec_version": "0.24.0",
+  "component_count": 5,
+  "dependencies": [
+    {
+      "ecosystem": "pypi",
+      "name": "openai",
+      "version": null
+    }
+  ],
+  "frameworks": [
+    "fastapi",
+    "python-llm-sdk"
+  ],
+  "mcp_servers": [],
+  "models": [
+    {
+      "kind": "api-model",
+      "location": "app/main.py",
+      "name": "gpt-4o"
+    }
+  ],
+  "providers": [
+    {
+      "evidence": "openai",
+      "name": "OpenAI"
+    }
+  ],
+  "root": "sample",
+  "vector_stores": []
+}

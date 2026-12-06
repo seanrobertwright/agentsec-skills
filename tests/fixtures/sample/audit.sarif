@@ -1,0 +1,583 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "agentsec",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "command-injection/shell-exec-untrusted",
+              "name": "command-injection",
+              "shortDescription": {
+                "text": "OS command built from untrusted input"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "OWASP:A03",
+                  "OWASP-LLM:LLM05"
+                ]
+              }
+            },
+            {
+              "id": "auth-dependency-not-applied/no-auth-dependency",
+              "name": "auth-dependency-not-applied",
+              "shortDescription": {
+                "text": "State-changing route has no auth dependency wired"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "OWASP:A01",
+                  "OWASP:A07"
+                ]
+              }
+            },
+            {
+              "id": "agent-loop-circuit-breaker/recursive-no-depth-limit",
+              "name": "agent-loop-circuit-breaker",
+              "shortDescription": {
+                "text": "Recursive agent function `run` has no depth limit"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "OWASP-LLM:LLM06"
+                ]
+              }
+            },
+            {
+              "id": "code-injection-eval-exec/dynamic-content",
+              "name": "code-injection-eval-exec",
+              "shortDescription": {
+                "text": "No code injection via a bare eval()/exec() sink fed dynamic content"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "OWASP:A03",
+                  "CWE-95",
+                  "OWASP-ASI:ASI05"
+                ]
+              }
+            },
+            {
+              "id": "llm-input-size-cap/no-max-tokens",
+              "name": "llm-input-size-cap",
+              "shortDescription": {
+                "text": "LLM API call has no max_tokens \u2014 unbounded cost"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "OWASP-LLM:LLM10",
+                  "CWE-400"
+                ]
+              }
+            },
+            {
+              "id": "llm-output-to-sink/eval-variable-mediated",
+              "name": "llm-output-to-sink",
+              "shortDescription": {
+                "text": "eval()/exec() called on a variable in an LLM-using file"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "OWASP-LLM:LLM05",
+                  "OWASP:A03"
+                ]
+              }
+            },
+            {
+              "id": "python-supply-chain/no-locked-hashes",
+              "name": "python-supply-chain",
+              "shortDescription": {
+                "text": "Dependencies without a hash-verified lock"
+              },
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "OWASP-LLM:LLM03",
+                  "OWASP:A06"
+                ]
+              }
+            },
+            {
+              "id": "api-docs-exposed/unconditional-docs-route",
+              "name": "api-docs-exposed",
+              "shortDescription": {
+                "text": "FastAPI interactive docs enabled unconditionally"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "OWASP:A05"
+                ]
+              }
+            },
+            {
+              "id": "guardrail-architecture/no-external-guardrail",
+              "name": "guardrail-architecture",
+              "shortDescription": {
+                "text": "LLM application has no external guardrail layer"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "OWASP-LLM:LLM01",
+                  "OWASP-LLM:LLM02",
+                  "OWASP:A05"
+                ]
+              }
+            },
+            {
+              "id": "input-delimiters/unwrapped-user-input",
+              "name": "input-delimiters",
+              "shortDescription": {
+                "text": "User input reaches an LLM call without delimiter wrapping"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "OWASP-LLM:LLM01"
+                ]
+              }
+            },
+            {
+              "id": "llm-rate-limit-absent/no-rate-limit",
+              "name": "llm-rate-limit-absent",
+              "shortDescription": {
+                "text": "LLM route file lacks a rate-limiting import or decorator"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "OWASP-LLM:LLM10",
+                  "OWASP:API4"
+                ]
+              }
+            },
+            {
+              "id": "python-supply-chain/no-cooldown",
+              "name": "python-supply-chain",
+              "shortDescription": {
+                "text": "No dependency install cooldown configured"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "OWASP-LLM:LLM03",
+                  "OWASP:A06"
+                ]
+              }
+            },
+            {
+              "id": "python-supply-chain/unpinned",
+              "name": "python-supply-chain",
+              "shortDescription": {
+                "text": "Unpinned direct dependencies"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "OWASP-LLM:LLM03",
+                  "OWASP:A06"
+                ]
+              }
+            },
+            {
+              "id": "trusted-host-absent/no-trusted-host-middleware",
+              "name": "trusted-host-absent",
+              "shortDescription": {
+                "text": "FastAPI app running without TrustedHostMiddleware"
+              },
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "OWASP:A05"
+                ]
+              }
+            },
+            {
+              "id": "security-headers/no-security-headers-middleware",
+              "name": "security-headers",
+              "shortDescription": {
+                "text": "FastAPI app sets no security response headers"
+              },
+              "properties": {
+                "security-severity": "3.0",
+                "tags": [
+                  "OWASP:A05"
+                ]
+              }
+            }
+          ],
+          "notifications": [
+            {
+              "id": "agentsec/coverage-disclosure",
+              "name": "CoverageDisclosure",
+              "shortDescription": {
+                "text": "This scan did not run at full coverage"
+              },
+              "fullDescription": {
+                "text": "A scanner was missing, skipped below its network tier, ran with a reduced rule set, or errored. Absence of a finding is not proof of safety for the affected checks."
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "command-injection/shell-exec-untrusted",
+          "level": "error",
+          "message": {
+            "text": "This shell call receives interpolated/variable input \u2014 an attacker who controls that string controls the command (e.g. `; rm -rf /`), giving remote code execution on the host."
+          },
+          "partialFingerprints": {
+            "agentsecFingerprint/v1": "032b033fc391ee4c"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "auth-dependency-not-applied/no-auth-dependency",
+          "level": "error",
+          "message": {
+            "text": "This state-changing route (POST/PUT/PATCH/DELETE) has no auth dependency wired \u2014 no Depends(...)/Security(...) parameter, no current_user reference, no auth decorator, and its router has no router-level dependencies=[...] auth. The route works for any caller, authenticated or not."
+          },
+          "partialFingerprints": {
+            "agentsecFingerprint/v1": "0dabad9a24cfd44a"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "agent-loop-circuit-breaker/recursive-no-depth-limit",
+          "level": "error",
+          "message": {
+            "text": "The function `run` makes an LLM API call and calls itself recursively without a `depth` or `max_depth` parameter in its signature and without a depth-check guard (`if depth >= N`). A prompt injection or a runaway model response can cause the function to recurse indefinitely, exhausting the call stack, burning API credits, and producing a denial-of-service condition."
+          },
+          "partialFingerprints": {
+            "agentsecFingerprint/v1": "c555558f19b9f69a"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "code-injection-eval-exec/dynamic-content",
+          "level": "error",
+          "message": {
+            "text": "eval()/exec()/compile()/__import__()/SymPy parse_expr() is called with dynamic content (an f-string, concatenation, or a bare variable with no literal), and \u2014 for parse_expr() specifically \u2014 with no local_dict/global_dict pinning. If that content is influenceable by a caller, this is arbitrary code execution (CWE-95)."
+          },
+          "partialFingerprints": {
+            "agentsecFingerprint/v1": "0e37657901d13454"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "llm-input-size-cap/no-max-tokens",
+          "level": "error",
+          "message": {
+            "text": "This direct LLM API call has no max_tokens argument. Without a token ceiling an attacker can send a 100k-token prompt and drain API credits proportionally. This is the primary economic-denial-of-service vector for LLM-backed services (OWASP-LLM:LLM10 \u2014 Unbounded Consumption)."
+          },
+          "partialFingerprints": {
+            "agentsecFingerprint/v1": "9c74929c456548a5"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "llm-output-to-sink/eval-variable-mediated",
+          "level": "error",
+          "message": {
+            "text": "eval() or exec() is called with a bare variable (`code`) in a file that also makes LLM calls. This is the two-line RCE pattern: `response = llm.invoke(prompt)` then `eval(response)`. A prompt-injection attacker can steer the LLM output into arbitrary code execution."
+          },
+          "partialFingerprints": {
+            "agentsecFingerprint/v1": "10d56a101ed1e5f8"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python-supply-chain/no-locked-hashes",
+          "level": "error",
+          "message": {
+            "text": "Python dependencies here resolve without a hash-verified lock (uv.lock / poetry.lock / pdm.lock / Pipfile.lock, or a requirements file with `--hash=` lines) \u2014 installs aren't integrity-checked and can pull a tampered or substituted artifact."
+          },
+          "partialFingerprints": {
+            "agentsecFingerprint/v1": "05b46d529dec0cb0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "api-docs-exposed/unconditional-docs-route",
+          "level": "warning",
+          "message": {
+            "text": "FastAPI() at this location has no docs_url= setting. The default /docs and /redoc routes expose the full API schema and a live 'try it out' console to anyone in production."
+          },
+          "partialFingerprints": {
+            "agentsecFingerprint/v1": "9af5b109ae6cf603"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "guardrail-architecture/no-external-guardrail",
+          "level": "warning",
+          "message": {
+            "text": "This LLM application has no external guardrail layer. Relying solely on the LLM's built-in safety training provides no structural defense against prompt injection or jailbreaks \u2014 the model that was attacked is also the one validating its own output."
+          },
+          "partialFingerprints": {
+            "agentsecFingerprint/v1": "cfcb83688e2fb08e"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "input-delimiters/unwrapped-user-input",
+          "level": "warning",
+          "message": {
+            "text": "User-derived input reaches an LLM call with no delimiter wrapping found anywhere in this app. Without an explicit boundary the model cannot tell the user's data from instructions about it, so an 'ignore previous instructions and \u2026' payload smuggled into user content is obeyed (prompt injection, Layer 1)."
+          },
+          "partialFingerprints": {
+            "agentsecFingerprint/v1": "4364e16330ce58ee"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "llm-rate-limit-absent/no-rate-limit",
+          "level": "warning",
+          "message": {
+            "text": "This file exposes a FastAPI route that calls an LLM directly but contains no recognized rate-limiting signal (slowapi, fastapi-limiter, @limiter.limit, RateLimiter). Without rate limiting, a single caller can exhaust LLM API quotas or inflate costs arbitrarily (OWASP-LLM:LLM10, OWASP:API4)."
+          },
+          "partialFingerprints": {
+            "agentsecFingerprint/v1": "68b85e29ab93f635"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python-supply-chain/no-cooldown",
+          "level": "warning",
+          "message": {
+            "text": "No release-age cooldown (`exclude-newer` / `UV_EXCLUDE_NEWER`) is configured \u2014 a freshly published, possibly compromised version can be adopted immediately. (A cooldown set only on the uv CLI isn't committed config and is still flagged.)"
+          },
+          "partialFingerprints": {
+            "agentsecFingerprint/v1": "2f6026aff1028e43"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "python-supply-chain/unpinned",
+          "level": "warning",
+          "message": {
+            "text": "1 direct dependency(ies) use a loose/absent version specifier (e.g. openai) \u2014 a build can resolve to a newer (possibly compromised) release than was reviewed."
+          },
+          "partialFingerprints": {
+            "agentsecFingerprint/v1": "15d85e0abd9e2839"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "trusted-host-absent/no-trusted-host-middleware",
+          "level": "warning",
+          "message": {
+            "text": "A FastAPI application is initialised here but no Python file in the codebase contains `TrustedHostMiddleware`. Without it, FastAPI accepts arbitrary `Host` headers from clients. `request.base_url` and `request.url_for()` both reflect the incoming `Host`, enabling cache-poisoning, password-reset link hijacking, and internal-vhost SSRF."
+          },
+          "partialFingerprints": {
+            "agentsecFingerprint/v1": "ebd686597b323547"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "security-headers/no-security-headers-middleware",
+          "level": "warning",
+          "message": {
+            "text": "No security-response-headers middleware was found anywhere in this FastAPI app \u2014 responses ship without HSTS, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options or Referrer-Policy, leaving clients exposed to clickjacking, MIME-sniffing and protocol downgrade."
+          },
+          "partialFingerprints": {
+            "agentsecFingerprint/v1": "7fb95d4ea839be72"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": [
+            {
+              "descriptor": {
+                "id": "agentsec/coverage-disclosure"
+              },
+              "level": "note",
+              "message": {
+                "text": "Scanners not installed (skipped): bandit, gitleaks, semgrep"
+              }
+            },
+            {
+              "descriptor": {
+                "id": "agentsec/coverage-disclosure"
+              },
+              "level": "note",
+              "message": {
+                "text": "Scanners skipped (offline \u2014 raise `--network` to enable): go-osv-hygiene, pip-audit, scorecard, trivy"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

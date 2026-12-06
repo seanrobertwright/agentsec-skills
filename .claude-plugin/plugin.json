@@ -1,0 +1,7 @@
+{
+  "name": "agentsec-skills",
+  "description": "Claude Code skills for agentsec (Zard-Lab/ai-agent-security): security audits with on-screen and markdown reports in .security/, fixes, triage, drift baselines, AI-layer review, scanner setup, dependency hardening and CI gates.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "keywords": ["security", "agentsec", "audit", "llm", "owasp", "sast"]
+}

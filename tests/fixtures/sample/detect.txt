@@ -1,0 +1,4 @@
+Stack profile for sample:
+  languages=['python'] backend=fastapi llm=python-llm-sdk db=- frontend=- pkg=['pip'] docker=False k8s=False cfn=False arm=False rls=False payments=False
+  features: ['fastapi', 'llm', 'python', 'python-llm-sdk']
+  python dirs: ['app']

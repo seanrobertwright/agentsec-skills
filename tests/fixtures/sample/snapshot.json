@@ -1,0 +1,155 @@
+{
+  "version": 2,
+  "findings": [
+    {
+      "fingerprint": "032b033fc391ee4c",
+      "check_id": "command-injection",
+      "rule": "command-injection/shell-exec-untrusted",
+      "severity": "critical",
+      "location": "app/main.py:13",
+      "title": "OS command built from untrusted input",
+      "message": "This shell call receives interpolated/variable input — an attacker who controls that string controls the command (e.g. `; rm -rf /`), giving remote code execution on the host.",
+      "historical": false
+    },
+    {
+      "fingerprint": "05b46d529dec0cb0",
+      "check_id": "python-supply-chain",
+      "rule": "python-supply-chain/no-locked-hashes",
+      "severity": "high",
+      "location": "requirements.txt",
+      "title": "Dependencies without a hash-verified lock",
+      "message": "Python dependencies here resolve without a hash-verified lock (uv.lock / poetry.lock / pdm.lock / Pipfile.lock, or a requirements file with `--hash=` lines) — installs aren't integrity-checked and can pull a tampered or substituted artifact.",
+      "historical": false
+    },
+    {
+      "fingerprint": "2f6026aff1028e43",
+      "check_id": "python-supply-chain",
+      "rule": "python-supply-chain/no-cooldown",
+      "severity": "medium",
+      "location": ".",
+      "title": "No dependency install cooldown configured",
+      "message": "No release-age cooldown (`exclude-newer` / `UV_EXCLUDE_NEWER`) is configured — a freshly published, possibly compromised version can be adopted immediately. (A cooldown set only on the uv CLI isn't committed config and is still flagged.)",
+      "historical": false
+    },
+    {
+      "fingerprint": "15d85e0abd9e2839",
+      "check_id": "python-supply-chain",
+      "rule": "python-supply-chain/unpinned",
+      "severity": "medium",
+      "location": "requirements.txt",
+      "title": "Unpinned direct dependencies",
+      "message": "1 direct dependency(ies) use a loose/absent version specifier (e.g. openai) — a build can resolve to a newer (possibly compromised) release than was reviewed.",
+      "historical": false
+    },
+    {
+      "fingerprint": "9af5b109ae6cf603",
+      "check_id": "api-docs-exposed",
+      "rule": "api-docs-exposed/unconditional-docs-route",
+      "severity": "medium",
+      "location": "app/main.py:5",
+      "title": "FastAPI interactive docs enabled unconditionally",
+      "message": "FastAPI() at this location has no docs_url= setting. The default /docs and /redoc routes expose the full API schema and a live 'try it out' console to anyone in production.",
+      "historical": false
+    },
+    {
+      "fingerprint": "7fb95d4ea839be72",
+      "check_id": "security-headers",
+      "rule": "security-headers/no-security-headers-middleware",
+      "severity": "low",
+      "location": "app/main.py:5",
+      "title": "FastAPI app sets no security response headers",
+      "message": "No security-response-headers middleware was found anywhere in this FastAPI app — responses ship without HSTS, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options or Referrer-Policy, leaving clients exposed to clickjacking, MIME-sniffing and protocol downgrade.",
+      "historical": false
+    },
+    {
+      "fingerprint": "10d56a101ed1e5f8",
+      "check_id": "llm-output-to-sink",
+      "rule": "llm-output-to-sink/eval-variable-mediated",
+      "severity": "high",
+      "location": "app/main.py:12",
+      "title": "eval()/exec() called on a variable in an LLM-using file",
+      "message": "eval() or exec() is called with a bare variable (`code`) in a file that also makes LLM calls. This is the two-line RCE pattern: `response = llm.invoke(prompt)` then `eval(response)`. A prompt-injection attacker can steer the LLM output into arbitrary code execution.",
+      "historical": false
+    },
+    {
+      "fingerprint": "4364e16330ce58ee",
+      "check_id": "input-delimiters",
+      "rule": "input-delimiters/unwrapped-user-input",
+      "severity": "medium",
+      "location": "app/main.py:10",
+      "title": "User input reaches an LLM call without delimiter wrapping",
+      "message": "User-derived input reaches an LLM call with no delimiter wrapping found anywhere in this app. Without an explicit boundary the model cannot tell the user's data from instructions about it, so an 'ignore previous instructions and …' payload smuggled into user content is obeyed (prompt injection, Layer 1).",
+      "historical": false
+    },
+    {
+      "fingerprint": "c555558f19b9f69a",
+      "check_id": "agent-loop-circuit-breaker",
+      "rule": "agent-loop-circuit-breaker/recursive-no-depth-limit",
+      "severity": "high",
+      "location": "app/main.py:9",
+      "title": "Recursive agent function `run` has no depth limit",
+      "message": "The function `run` makes an LLM API call and calls itself recursively without a `depth` or `max_depth` parameter in its signature and without a depth-check guard (`if depth >= N`). A prompt injection or a runaway model response can cause the function to recurse indefinitely, exhausting the call stack, burning API credits, and producing a denial-of-service condition.",
+      "historical": false
+    },
+    {
+      "fingerprint": "cfcb83688e2fb08e",
+      "check_id": "guardrail-architecture",
+      "rule": "guardrail-architecture/no-external-guardrail",
+      "severity": "medium",
+      "location": "app/main.py:4",
+      "title": "LLM application has no external guardrail layer",
+      "message": "This LLM application has no external guardrail layer. Relying solely on the LLM's built-in safety training provides no structural defense against prompt injection or jailbreaks — the model that was attacked is also the one validating its own output.",
+      "historical": false
+    },
+    {
+      "fingerprint": "ebd686597b323547",
+      "check_id": "trusted-host-absent",
+      "rule": "trusted-host-absent/no-trusted-host-middleware",
+      "severity": "medium",
+      "location": "app/main.py:5",
+      "title": "FastAPI app running without TrustedHostMiddleware",
+      "message": "A FastAPI application is initialised here but no Python file in the codebase contains `TrustedHostMiddleware`. Without it, FastAPI accepts arbitrary `Host` headers from clients. `request.base_url` and `request.url_for()` both reflect the incoming `Host`, enabling cache-poisoning, password-reset link hijacking, and internal-vhost SSRF.",
+      "historical": false
+    },
+    {
+      "fingerprint": "9c74929c456548a5",
+      "check_id": "llm-input-size-cap",
+      "rule": "llm-input-size-cap/no-max-tokens",
+      "severity": "high",
+      "location": "app/main.py:10",
+      "title": "LLM API call has no max_tokens — unbounded cost",
+      "message": "This direct LLM API call has no max_tokens argument. Without a token ceiling an attacker can send a 100k-token prompt and drain API credits proportionally. This is the primary economic-denial-of-service vector for LLM-backed services (OWASP-LLM:LLM10 — Unbounded Consumption).",
+      "historical": false
+    },
+    {
+      "fingerprint": "68b85e29ab93f635",
+      "check_id": "llm-rate-limit-absent",
+      "rule": "llm-rate-limit-absent/no-rate-limit",
+      "severity": "medium",
+      "location": "app/main.py:10",
+      "title": "LLM route file lacks a rate-limiting import or decorator",
+      "message": "This file exposes a FastAPI route that calls an LLM directly but contains no recognized rate-limiting signal (slowapi, fastapi-limiter, @limiter.limit, RateLimiter). Without rate limiting, a single caller can exhaust LLM API quotas or inflate costs arbitrarily (OWASP-LLM:LLM10, OWASP:API4).",
+      "historical": false
+    },
+    {
+      "fingerprint": "0dabad9a24cfd44a",
+      "check_id": "auth-dependency-not-applied",
+      "rule": "auth-dependency-not-applied/no-auth-dependency",
+      "severity": "high",
+      "location": "app/main.py:9",
+      "title": "State-changing route has no auth dependency wired",
+      "message": "This state-changing route (POST/PUT/PATCH/DELETE) has no auth dependency wired — no Depends(...)/Security(...) parameter, no current_user reference, no auth decorator, and its router has no router-level dependencies=[...] auth. The route works for any caller, authenticated or not.",
+      "historical": false
+    },
+    {
+      "fingerprint": "0e37657901d13454",
+      "check_id": "code-injection-eval-exec",
+      "rule": "code-injection-eval-exec/dynamic-content",
+      "severity": "high",
+      "location": "app/main.py:12",
+      "title": "No code injection via a bare eval()/exec() sink fed dynamic content",
+      "message": "eval()/exec()/compile()/__import__()/SymPy parse_expr() is called with dynamic content (an f-string, concatenation, or a bare variable with no literal), and — for parse_expr() specifically — with no local_dict/global_dict pinning. If that content is influenceable by a caller, this is arbitrary code execution (CWE-95).",
+      "historical": false
+    }
+  ]
+}

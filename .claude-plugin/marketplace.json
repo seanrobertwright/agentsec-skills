@@ -1,0 +1,12 @@
+{
+  "name": "agentsec-skills",
+  "owner": { "name": "agentsec-skills" },
+  "plugins": [
+    {
+      "name": "agentsec-skills",
+      "source": "./",
+      "description": "agentsec security audit, fix, triage, drift, AI review, setup, dependency hardening and CI skills.",
+      "version": "0.1.0"
+    }
+  ]
+}

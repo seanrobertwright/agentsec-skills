@@ -1,0 +1,317 @@
+{
+ "features": [
+  "fastapi",
+  "llm",
+  "python",
+  "python-llm-sdk"
+ ],
+ "items": [
+  {
+   "check_ids": [],
+   "cwe": null,
+   "id": "1-weekly-scheduled-rescan",
+   "section": "1",
+   "severity": "medium",
+   "state": "manual",
+   "tier": null,
+   "title": "Scheduled weekly re-scan (catches new CVEs against existing code)",
+   "verified_by": null
+  },
+  {
+   "check_ids": [],
+   "cwe": null,
+   "id": "2a-opaque-rotating-refresh-tokens",
+   "section": "2a",
+   "severity": "high",
+   "state": "manual",
+   "tier": null,
+   "title": "Opaque rotating refresh tokens stored server-side (not JWT)",
+   "verified_by": null
+  },
+  {
+   "check_ids": [],
+   "cwe": null,
+   "id": "2a-refresh-rotation-revokes-previous",
+   "section": "2a",
+   "severity": "high",
+   "state": "manual",
+   "tier": null,
+   "title": "Each refresh issues a new token and revokes the previous one",
+   "verified_by": null
+  },
+  {
+   "check_ids": [],
+   "cwe": null,
+   "id": "2a-token-family-theft-detection",
+   "section": "2a",
+   "severity": "medium",
+   "state": "manual",
+   "tier": null,
+   "title": "Theft detection \u2014 replaying a revoked token invalidates the token family",
+   "verified_by": null
+  },
+  {
+   "check_ids": [],
+   "cwe": null,
+   "id": "2a-server-side-revocation",
+   "section": "2a",
+   "severity": "high",
+   "state": "manual",
+   "tier": null,
+   "title": "Server-side revocation on logout and password change",
+   "verified_by": null
+  },
+  {
+   "check_ids": [],
+   "cwe": null,
+   "id": "2b-all-endpoints-authenticated",
+   "section": "2b",
+   "severity": "critical",
+   "state": "manual",
+   "tier": null,
+   "title": "All API endpoints require authentication (audit every route)",
+   "verified_by": null
+  },
+  {
+   "check_ids": [
+    "gitleaks"
+   ],
+   "cwe": null,
+   "id": "1-gitleaks-secret-scan",
+   "section": "1",
+   "severity": "high",
+   "state": "covered",
+   "tier": 3,
+   "title": "Secret scanning against full git history (Gitleaks)",
+   "verified_by": "tests/test_runners.py::test_gitleaks_parse_excludes_pii"
+  },
+  {
+   "check_ids": [
+    "bandit"
+   ],
+   "cwe": null,
+   "id": "1-bandit-python-sast",
+   "section": "1",
+   "severity": "medium",
+   "state": "covered",
+   "tier": 3,
+   "title": "Python SAST \u2014 security anti-patterns (Bandit)",
+   "verified_by": "tests/test_runners.py::test_bandit_parse"
+  },
+  {
+   "check_ids": [
+    "semgrep"
+   ],
+   "cwe": null,
+   "id": "1-semgrep-owasp-sast",
+   "section": "1",
+   "severity": "medium",
+   "state": "covered",
+   "tier": 3,
+   "title": "Python SAST \u2014 OWASP + JWT + SQLi patterns (Semgrep)",
+   "verified_by": "tests/test_runners.py::test_semgrep_parse_severity_map"
+  },
+  {
+   "check_ids": [
+    "pip-audit"
+   ],
+   "cwe": null,
+   "id": "1-pip-audit-cve-scan",
+   "section": "1",
+   "severity": "high",
+   "state": "covered",
+   "tier": 3,
+   "title": "Python dependency CVE scanning (pip-audit)",
+   "verified_by": "tests/test_runners.py::test_pip_audit_parse_prefers_cve"
+  }
+ ],
+ "released": "2026-12-04",
+ "sections": [
+  {
+   "covered": 18,
+   "manual": 1,
+   "na": 5,
+   "partial": 0,
+   "section": "1",
+   "title": "CI/CD Pipeline Security"
+  },
+  {
+   "covered": 2,
+   "manual": 4,
+   "na": 5,
+   "partial": 4,
+   "section": "2a",
+   "title": "Token Security"
+  },
+  {
+   "covered": 2,
+   "manual": 3,
+   "na": 7,
+   "partial": 7,
+   "section": "2b",
+   "title": "Access Control"
+  },
+  {
+   "covered": 2,
+   "manual": 0,
+   "na": 0,
+   "partial": 1,
+   "section": "2c",
+   "title": "Rate Limiting & Brute Force"
+  },
+  {
+   "covered": 0,
+   "manual": 2,
+   "na": 0,
+   "partial": 0,
+   "section": "2d",
+   "title": "Account Enumeration & Timing Attacks"
+  },
+  {
+   "covered": 19,
+   "manual": 0,
+   "na": 13,
+   "partial": 7,
+   "section": "3a",
+   "title": "Injection & Input Validation"
+  },
+  {
+   "covered": 12,
+   "manual": 0,
+   "na": 7,
+   "partial": 4,
+   "section": "3b",
+   "title": "Output Handling"
+  },
+  {
+   "covered": 0,
+   "manual": 0,
+   "na": 0,
+   "partial": 1,
+   "section": "3c",
+   "title": "Prompt Injection \u2014 Layer 2 (LLM-as-Judge)"
+  },
+  {
+   "covered": 2,
+   "manual": 0,
+   "na": 0,
+   "partial": 0,
+   "section": "3d",
+   "title": "Data Export Injection"
+  },
+  {
+   "covered": 47,
+   "manual": 5,
+   "na": 26,
+   "partial": 21,
+   "section": "4",
+   "title": "AI Agent Security"
+  },
+  {
+   "covered": 11,
+   "manual": 1,
+   "na": 10,
+   "partial": 1,
+   "section": "5",
+   "title": "Dependency & Supply Chain"
+  },
+  {
+   "covered": 11,
+   "manual": 1,
+   "na": 32,
+   "partial": 7,
+   "section": "6a",
+   "title": "HTTP Security"
+  },
+  {
+   "covered": 0,
+   "manual": 3,
+   "na": 0,
+   "partial": 0,
+   "section": "6b",
+   "title": "TLS Configuration (deploy-time)"
+  },
+  {
+   "covered": 8,
+   "manual": 0,
+   "na": 80,
+   "partial": 1,
+   "section": "6c",
+   "title": "Container & Network"
+  },
+  {
+   "covered": 4,
+   "manual": 2,
+   "na": 0,
+   "partial": 3,
+   "section": "6d",
+   "title": "VPS Hardening (deploy-time only)"
+  },
+  {
+   "covered": 0,
+   "manual": 0,
+   "na": 90,
+   "partial": 5,
+   "section": "7",
+   "title": "Database Security"
+  },
+  {
+   "covered": 36,
+   "manual": 0,
+   "na": 7,
+   "partial": 6,
+   "section": "8",
+   "title": "Application Code"
+  },
+  {
+   "covered": 0,
+   "manual": 0,
+   "na": 10,
+   "partial": 0,
+   "section": "9",
+   "title": "Payments (Stripe)"
+  },
+  {
+   "covered": 2,
+   "manual": 6,
+   "na": 4,
+   "partial": 1,
+   "section": "10",
+   "title": "Logging & Monitoring"
+  },
+  {
+   "covered": 1,
+   "manual": 5,
+   "na": 2,
+   "partial": 1,
+   "section": "11",
+   "title": "Testing & Verification"
+  },
+  {
+   "covered": 2,
+   "manual": 20,
+   "na": 7,
+   "partial": 4,
+   "section": "12",
+   "title": "Pre-Deploy Checklist"
+  },
+  {
+   "covered": 0,
+   "manual": 5,
+   "na": 0,
+   "partial": 0,
+   "section": "13",
+   "title": "Recurring Schedule"
+  },
+  {
+   "covered": 0,
+   "manual": 5,
+   "na": 0,
+   "partial": 1,
+   "section": "14",
+   "title": "Governance & Lifecycle (NIST AI RMF / CISA)"
+  }
+ ],
+ "sha256": "48f7ba413916a95a0535cdc10041d9a9d8305cf8afeeace61820041405fc1f36",
+ "version": "0.24.0"
+}
