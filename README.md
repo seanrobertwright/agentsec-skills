@@ -33,11 +33,10 @@ injection?") or invoke a skill by name.
 
 ## Install
 
-As a Claude Code plugin, straight from GitHub. Use `OWNER/agentsec-skills` as shown at the top of
-this repository's GitHub page:
+As a Claude Code plugin, straight from GitHub:
 
 ```text
-/plugin marketplace add OWNER/agentsec-skills
+/plugin marketplace add seanrobertwright/agentsec-skills
 /plugin install agentsec-skills@agentsec-skills
 ```
 
