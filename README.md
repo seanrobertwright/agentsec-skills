@@ -120,4 +120,4 @@ vulnerable app, and is skipped when agentsec is not installed. `.agentsec/config
 
 ## License
 
-Apache-2.0, matching agentsec.
+Licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE): MIT-style terms for everyone except Anthropic, PBC; see [the-shop/mitnc](https://github.com/the-shop/mitnc).
